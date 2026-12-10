@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Comissão de Trabalhadores da CINCA: informações, notícias, documentos e contacto.">
+<meta name="theme-color" content="#0066cc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230066cc'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34' font-family='Arial' fill='white'%3ECT%3C/text%3E%3C/svg%3E">
 
 <title>Comissão de Trabalhadores CINCA</title>
 
@@ -42,9 +45,14 @@ body.dark{
 
 header{
  min-height:100vh;
- background:linear-gradient(rgba(0,102,204,.38),rgba(0,48,102,.58)),url("hero-mosaico.jpg.png") center center/cover no-repeat ;
+ background:
+  linear-gradient(135deg,rgba(0,46,128,.82) 0%,rgba(0,102,204,.38) 45%,rgba(255,107,53,.28) 72%,rgba(0,184,148,.48) 100%),
+  linear-gradient(0deg,rgba(0,20,45,.72),transparent 55%),
+  url("hero-mosaico.jpg.png") center center/cover no-repeat;
+ background-blend-mode:multiply,screen,normal;
  display:flex;
  flex-direction:column;
+ isolation:isolate;
 }
 
 .navbar{
@@ -55,6 +63,7 @@ header{
  background:rgba(0,55,118,.88);
  backdrop-filter:blur(8px);
  position:relative;
+ z-index:2;
 }
 
 .logo{
@@ -100,19 +109,20 @@ header{
 .hero-content{
  max-width:800px;
  width:100%;
- background:linear-gradient(135deg,rgba(0,102,204,.92),rgba(0,184,148,.82));
- backdrop-filter:blur(5px);
+ background:linear-gradient(135deg,rgba(0,76,180,.82),rgba(0,184,148,.74));
+ backdrop-filter:blur(10px);
  color:white;
  text-align:center;
  padding:50px;
  border-radius:20px;
-  border:2px solid rgba(255,255,255,.35);
-  box-shadow:0 18px 45px rgba(0,58,120,.35);
+ border:2px solid rgba(255,255,255,.42);
+ box-shadow:0 18px 45px rgba(0,58,120,.35),0 0 40px rgba(255,183,3,.18);
 }
 
 .hero h1{
  font-size:4rem;
  margin-bottom:20px;
+ text-shadow:0 4px 24px rgba(0,28,58,.55);
 }
 
 .hero p{
@@ -156,8 +166,8 @@ header{
 .sobre{
  max-width:900px;
  margin:auto;
- tex font-size:1.08rem;t-align:center;
- 
+ text-align:center;
+ font-size:1.08rem;
 }
 
 .cards{
@@ -170,15 +180,15 @@ header{
 .card{
  background:white;
  padding:25px;
- border-radius:12px; box-shadow:0 8px 20px rgba(0,102,204,.12);
+ border-top:4px solid var(--azul);
+ border-radius:12px;
+ box-shadow:0 8px 20px rgba(0,102,204,.12);
 }
 
+.card:nth-child(1){border-top-color:var(--azul);}
 .card:nth-child(2){border-top-color:var(--ouro);}
 .card:nth-child(3){border-top-color:var(--laranja);}
 .card:nth-child(4){border-top-color:var(--verde);}
- 
- 
-}
 
 .dark .card{
  background:#16324f;
@@ -240,6 +250,33 @@ textarea{
  border-radius:8px;
  margin-bottom:15px;
  font-size:15px;
+ font-family:inherit;
+}
+
+input:focus,
+textarea:focus,
+button:focus,
+a:focus{
+ outline:3px solid var(--ouro);
+ outline-offset:3px;
+}
+
+label{
+ display:block;
+ margin-bottom:6px;
+ font-weight:bold;
+}
+
+.sr-only{
+ position:absolute;
+ width:1px;
+ height:1px;
+ padding:0;
+ margin:-1px;
+ overflow:hidden;
+ clip:rect(0,0,0,0);
+ white-space:nowrap;
+ border:0;
 }
 
 button{
@@ -340,10 +377,17 @@ footer a{
 
 }
 
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto;}
+ *{transition:none !important;}
+}
+
 </style>
 </head>
 
 <body>
+
+<a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
 
 <header id="inicio">
 
@@ -353,7 +397,7 @@ footer a{
 🏺 CT CINCA
 </div>
 
-<button class="menu-toggle" id="menuToggle">
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">
 ☰
 </button>
 
@@ -386,6 +430,8 @@ Enviar Sugestão
 </div>
 
 </header>
+
+<main id="conteudo">
 
 <section id="sobre" class="section">
 
@@ -434,19 +480,19 @@ A Comissão de Trabalhadores da CINCA representa os trabalhadores, promove a par
 <article>
 <h3>📢 Reunião Geral</h3>
 <p>Convocatória para reunião geral de trabalhadores.</p>
-<small>23/11/2026</small>
+<time datetime="2026-11-23">23/11/2026</time>
 </article>
 
 <article>
 <h3>📄 Comunicado Oficial</h3>
 <p>Nova informação disponibilizada pela Comissão.</p>
-<small>20/11/2026</small>
+<time datetime="2026-11-20">20/11/2026</time>
 </article>
 
 <article>
 <h3>📅 Próxima Assembleia</h3>
 <p>Planeamento das iniciativas para o próximo ano.</p>
-<small>15/11/2026</small>
+<time datetime="2026-11-15">15/11/2026</time>
 </article>
 
 </div>
@@ -505,7 +551,7 @@ A Comissão de Trabalhadores da CINCA representa os trabalhadores, promove a par
 <div>
 
 <form
-action="https://formsubmit.co/SEU_EMAIL@EMAIL.COM"
+action="https://formsubmit.co/ct@cinca.pt"
 method="POST">
 
 <input type="hidden" name="_captcha" value="false">
@@ -518,22 +564,27 @@ value="Nova Sugestão - CT CINCA">
 name="_template"
 value="table">
 
+<label for="nome">Nome</label>
 <input
+id="nome"
 type="text"
 name="Nome"
-placeholder="Nome"
+autocomplete="name"
 required>
 
+<label for="email">Email</label>
 <input
+id="email"
 type="email"
 name="Email"
-placeholder="Email"
+autocomplete="email"
 required>
 
+<label for="mensagem">Mensagem</label>
 <textarea
+id="mensagem"
 name="Mensagem"
 rows="6"
-placeholder="Escreva a sua mensagem"
 required></textarea>
 
 <button type="submit">
@@ -548,6 +599,8 @@ Enviar Sugestão
 
 </section>
 
+</main>
+
 <footer>
 
 <p>© Comissão de Trabalhadores CINCA</p>
@@ -560,15 +613,15 @@ Política de Privacidade
 
 </footer>
 
-<button class="theme-btn" onclick="alternarTema()">
+<button class="theme-btn" id="themeToggle" type="button" aria-label="Ativar tema escuro">
 🌙 Tema
 </button>
 
-<div class="modal" id="modalPrivacidade">
+<div class="modal" id="modalPrivacidade" role="dialog" aria-modal="true" aria-labelledby="tituloPrivacidade">
 
 <div class="modal-content">
 
-<h2>Política de Privacidade</h2>
+<h2 id="tituloPrivacidade">Política de Privacidade</h2>
 
 <p>
 Os dados enviados através deste formulário destinam-se exclusivamente ao tratamento das solicitações apresentadas à Comissão de Trabalhadores.
@@ -589,9 +642,10 @@ Fechar
 document.getElementById("menuToggle")
 .addEventListener("click",function(){
 
-document
-.getElementById("menu")
-.classList.toggle("active");
+const menu=document.getElementById("menu");
+const ativo=menu.classList.toggle("active");
+this.setAttribute("aria-expanded",String(ativo));
+this.setAttribute("aria-label",ativo?"Fechar menu":"Abrir menu");
 
 });
 
@@ -603,16 +657,32 @@ link.addEventListener("click",()=>{
 document
 .getElementById("menu")
 .classList.remove("active");
+document.getElementById("menuToggle")
+.setAttribute("aria-expanded","false");
+document.getElementById("menuToggle")
+.setAttribute("aria-label","Abrir menu");
 
 });
 
 });
+
+const themeToggle=document.getElementById("themeToggle");
+
+function aplicarTema(escuro){
+document.body.classList.toggle("dark",escuro);
+themeToggle.setAttribute("aria-label",escuro?"Ativar tema claro":"Ativar tema escuro");
+themeToggle.textContent=escuro?"☀️ Tema":"🌙 Tema";
+}
+
+aplicarTema(localStorage.getItem("tema")==="escuro");
 
 function alternarTema(){
-
-document.body.classList.toggle("dark");
-
+const escuro=!document.body.classList.contains("dark");
+aplicarTema(escuro);
+localStorage.setItem("tema",escuro?"escuro":"claro");
 }
+
+themeToggle.addEventListener("click",alternarTema);
 
 function abrirPrivacidade(){
 
@@ -627,6 +697,12 @@ document.getElementById("modalPrivacidade")
 .style.display="none";
 
 }
+
+document.addEventListener("keydown",function(event){
+if(event.key==="Escape"){
+fecharPrivacidade();
+}
+});
 
 window.onclick=function(event){
 
