@@ -32,13 +32,20 @@
     }
 
     header {
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
       color: var(--branco);
-      background: var(--azul);
+      background:
+        linear-gradient(90deg, rgba(8, 19, 34, .86), rgba(12, 36, 58, .58) 58%, rgba(12, 36, 58, .3)),
+        linear-gradient(0deg, rgba(5, 13, 22, .5), transparent 60%),
+        url("hero-mosaico.jpg.png") center / cover no-repeat;
     }
 
     nav {
+      width: 100%;
       max-width: 1000px;
-      margin: auto;
+      margin: 0 auto;
       padding: 18px 24px;
       display: flex;
       justify-content: space-between;
@@ -58,6 +65,7 @@
     }
 
     .hero {
+      width: 100%;
       max-width: 1000px;
       margin: auto;
       padding: 72px 24px 84px;
