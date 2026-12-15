@@ -194,6 +194,22 @@ header{
  background:#16324f;
 }
 
+.card-link{
+ display:inline-block;
+ margin-top:14px;
+ color:var(--azul);
+ font-weight:bold;
+ text-decoration:none;
+}
+
+.card-link:hover{
+ text-decoration:underline;
+}
+
+.dark .card-link{
+ color:#56c7ff;
+}
+
 .news{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
@@ -435,12 +451,12 @@ Enviar Sugestão
 
 <section id="sobre" class="section">
 
-<h2>Sobre a Comissão</h2>
+<h2>Nossos pilares fundamentais</h2>
 
 <div class="sobre">
 
 <p>
-A Comissão de Trabalhadores da CINCA representa os trabalhadores, promove a participação ativa, o diálogo e a defesa dos direitos dos colaboradores, contribuindo para um ambiente de trabalho mais transparente e colaborativo.
+Representamos todos os funcionários da CINCA para garantir um ambiente de trabalho seguro, justo e em conformidade com a lei. Explore as principais áreas de nossa representação e apoio.
 </p>
 
 </div>
@@ -448,23 +464,27 @@ A Comissão de Trabalhadores da CINCA representa os trabalhadores, promove a par
 <div class="cards">
 
 <div class="card">
-<h3>📢 Comunicados</h3>
-<p>Informação oficial disponível para todos os trabalhadores.</p>
+<h3>Direitos laborais</h3>
+<p>Obtenha informações e orientações sobre a legislação laboral portuguesa em vigor e as convenções coletivas aplicáveis.</p>
+<a class="card-link" href="#documentos">Saiba mais</a>
 </div>
 
 <div class="card">
-<h3>📄 Documentação</h3>
-<p>Atas, regulamentos e documentos institucionais.</p>
+<h3>Segurança no local de trabalho</h3>
+<p>Acompanhamos a saúde ocupacional, as condições de segurança física e o bem-estar operacional em todas as instalações.</p>
+<a class="card-link" href="#contacto">Ver detalhes</a>
 </div>
 
 <div class="card">
-<h3>📅 Agenda</h3>
-<p>Calendarização de reuniões e eventos.</p>
+<h3>Representação</h3>
+<p>Servimos como uma voz democrática em diálogo regular com a administração para abordar as preocupações dos funcionários.</p>
+<a class="card-link" href="#contacto">Sobre nós</a>
 </div>
 
 <div class="card">
-<h3>🤝 Participação</h3>
-<p>Canal de sugestões e colaboração.</p>
+<h3>Atualizações oficiais</h3>
+<p>Comunicação direta e transparente sobre reuniões, negociações e notícias importantes da empresa.</p>
+<a class="card-link" href="#noticias">Leia os comunicados</a>
 </div>
 
 </div>
